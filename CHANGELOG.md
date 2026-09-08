@@ -32,3 +32,8 @@ Toutes les modifications de cette projet sont documentées ici.
 - Commande CLI personnalisée `bin/console khoudoss::migrate` et `khoudoss::rollback`.
 - Fichier `.env` avec les variables de connexion à la base.
 
+## veersion4
+### Ajouté
+- Script de seed (`database/seed.php`) insérant 5 salles initiales.
+- Commande CLI `bin/console khoudoss::seed`, idempotente via `firstOrCreate`.
+- Dockerhub pour ls tags meme si k leeruma ndaxx mmongi dox

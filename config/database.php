@@ -1,12 +1,8 @@
 <?php
-
 declare(strict_types=1);
-
 use Illuminate\Database\Capsule\Manager as Capsule;
-
 return function (): Capsule {
     $capsule = new Capsule();
-
     $capsule->addConnection([
         'driver'    => $_ENV['DB_DRIVER'] ?? 'mysql',
         'host'      => $_ENV['DB_HOST'] ?? '127.0.0.1',
@@ -21,6 +17,5 @@ return function (): Capsule {
 
     $capsule->setAsGlobal();
     $capsule->bootEloquent();
-
     return $capsule;
 };
