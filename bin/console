@@ -12,12 +12,13 @@ require $rootPath . '/vendor/autoload.php';
 $dotenv = Dotenv::createImmutable($rootPath);
 $dotenv->load();
 
-$initDb = require $rootPath . '/config/database.php';
+$initDb = require $rootPath.'/config/database.php';
 $initDb();
 
 $command = $argv[1] ?? null;
 
 match ($command) {
-    'khoudoss:migrate' => (new MigrationRunner($rootPath . '/database/migrations'))->run(),
-    default             => print("Commande inconnue. Utilisation : bin/console khoudoss::migrate" . PHP_EOL),
+    'khoudoss::migrate' => (new MigrationRunner($rootPath . '/database/migrations'))->up(),
+    'khoudoss::rollback' => (new MigrationRunner($rootPath . '/database/migrations'))->down(),
+    default => print("Commande inconnue.Utilisation:bin/console khoudoss::migrate| khoudoss::rollback" . PHP_EOL),
 };

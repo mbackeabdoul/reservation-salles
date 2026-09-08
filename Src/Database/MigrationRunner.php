@@ -11,17 +11,31 @@ final class MigrationRunner
     ) {
     }
 
-    public function run(): void
+    public function up(): void
     {
         $files = glob($this->migrationsPath . '/*.php');
         sort($files);
 
         foreach ($files as $file) {
-            echo "Exécution de : " . basename($file) . PHP_EOL;
+            echo "Exécution (up) : " . basename($file) . PHP_EOL;
             $migration = require $file;
-            $migration();
+            $migration['up']();
         }
 
         echo "Migrations terminées." . PHP_EOL;
+    }
+
+    public function down(): void
+    {
+        $files = glob($this->migrationsPath . '/*.php');
+        rsort($files); // ordre inversé pour annuler dans le bon sens
+
+        foreach ($files as $file) {
+            echo "Annulation (down) : " . basename($file) . PHP_EOL;
+            $migration = require $file;
+            $migration['down']();
+        }
+
+        echo "Rollback termineee." . PHP_EOL;
     }
 }
