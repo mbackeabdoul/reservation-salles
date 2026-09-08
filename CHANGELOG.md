@@ -32,10 +32,3 @@ Toutes les modifications de cette projet sont documentées ici.
 - Commande CLI personnalisée `bin/console khoudoss::migrate` et `khoudoss::rollback`.
 - Fichier `.env` avec les variables de connexion à la base.
 
-
-## version 4
-### on a Ajouté
-- Modèle Eloquent `Salle` avec cast des types (`capacite` en entier, `active` en booléen).
-- Modèle Eloquent `Reservation` avec cast des dates (`date_debut`, `date_fin` en objets datetime).
-- Relation `hasMany` entre `Salle` et `Reservation`.
-- Relation `belongsTo` entre `Reservation` et `Salle`.
