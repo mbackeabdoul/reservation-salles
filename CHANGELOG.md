@@ -37,3 +37,13 @@ Toutes les modifications de cette projet sont documentées ici.
 - Script de seed (`database/seed.php`) insérant 5 salles initiales.
 - Commande CLI `bin/console khoudoss::seed`, idempotente via `firstOrCreate`.
 - Dockerhub pour ls tags meme si k leeruma ndaxx mmongi dox
+
+## version 5
+### Ajouté
+- Interface `ValidatorInterface` et classe `ValidationResult`.
+- Pattern Adaptateur (`RuleInterface`, `RespectRuleAdapter`) 
+- 
+## version 6
+### Ajouté
+- `CreerSalleDTO` avec conversion de types via `fromArray()`.
+- `CreerReservationDTO` avec conversion des dates en `DateTimeImmutable`.
