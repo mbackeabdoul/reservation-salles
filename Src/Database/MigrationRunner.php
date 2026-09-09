@@ -4,29 +4,24 @@ declare(strict_types=1);
 
 namespace App\Database;
 
-final class MigrationRunner
-{
+final class MigrationRunner{
     public function __construct(
-        private readonly string $migrationsPath
-    ) {
-    }
+        private readonly string $migrationsPath) {}
 
-    public function up(): void
-    {
+    public function up():void {
         $files = glob($this->migrationsPath . '/*.php');
         sort($files);
-
+ 
         foreach ($files as $file) {
             echo "Exécution (up) : " . basename($file) . PHP_EOL;
             $migration = require $file;
             $migration['up']();
         }
 
-        echo "Migrations terminées." . PHP_EOL;
+        echo "Migrations termines." . PHP_EOL;
     }
 
-    public function down(): void
-    {
+    public function down():void{
         $files = glob($this->migrationsPath . '/*.php');
         rsort($files); // ordre inversé pour annuler dans le bon sens
 
@@ -35,7 +30,6 @@ final class MigrationRunner
             $migration = require $file;
             $migration['down']();
         }
-
         echo "Rollback termineee." . PHP_EOL;
     }
 }
