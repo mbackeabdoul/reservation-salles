@@ -5,7 +5,7 @@ declare(strict_types=1);
 use App\Model\Salle;
 
 return function (): void {
-    $salles = [
+    $salles=[
         ['nom' => 'Amphithéâtre A', 
         'batiment' => 'Bâtiment principal',
          'capacite' => 250, 
@@ -31,13 +31,11 @@ return function (): void {
            'type' => 'reunion'
         ],
            ];
-
     foreach ($salles as $salle) {
         Salle::firstOrCreate(
-            ['nom' => $salle['nom'], 'batiment' => $salle['batiment']],
+            ['nom' => $salle['nom'],'batiment' => $salle['batiment']],
             $salle
         );
     }
-
-    echo "Données initiales insérées (ou déjà présentes)." ."\n";
+    echo "Données initiales inserer." ."\n";
 };

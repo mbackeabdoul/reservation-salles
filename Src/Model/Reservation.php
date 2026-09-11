@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 final class Reservation extends Model{
     protected $table = 'reservations';
-
     protected $fillable = [
         'salle_id',
         'responsable',
@@ -19,12 +18,11 @@ final class Reservation extends Model{
         'date_fin',
         'statut',
     ];
-
     protected $casts = [
         'date_debut' => 'datetime',
         'date_fin' => 'datetime',
     ];
     public function salle():BelongsTo{
-        return $this->belongsTo(Salle::class);
+     return $this->belongsTo(Salle::class);
     }
 }

@@ -6,8 +6,7 @@ namespace App\DTO;
 
 use DateTimeImmutable;
 
-final class CreerReservationDTO
-{
+final class CreerReservationDTO{
     public function __construct(
         public readonly int $salleId,
         public readonly string $responsable,
@@ -15,11 +14,10 @@ final class CreerReservationDTO
         public readonly string $motif,
         public readonly DateTimeImmutable $dateDebut,
         public readonly DateTimeImmutable $dateFin
-    ) {
-    }
-
-    public static function fromArray(array $data): self
+    ) 
     {
+    }
+    public static function fromArray(array $data): self {
         return new self(
             salleId: (int) $data['salle_id'],
             responsable: $data['responsable'],

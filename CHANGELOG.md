@@ -47,3 +47,8 @@ Toutes les modifications de cette projet sont documentées ici.
 ### Ajouté
 - `CreerSalleDTO` avec conversion de types via `fromArray()`.
 - `CreerReservationDTO` avec conversion des dates en `DateTimeImmutable`.
+
+## version 7
+### Ajouté
+- `SalleRepositoryInterface` et `EloquentSalleRepository`.
+- `ReservationRepositoryInterface` et `EloquentReservationRepository`, avec détection de conflit de créneaux.

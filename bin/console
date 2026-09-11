@@ -18,8 +18,8 @@ $initDb();
 $command = $argv[1] ?? null;
 
 match ($command) {
-    'khoudoss::migrate'=> (new MigrationRunner($rootPath . '/database/migrations'))->up(),
-    'khoudoss::rollback'=> (new MigrationRunner($rootPath . '/database/migrations'))->down(),
-    'khoudoss::seed'=> (require $rootPath . '/database/seed.php')(),
+    'khoudoss:migrate'=> (new MigrationRunner($rootPath .'/database/migrations'))->up(),
+    'khoudoss:rollback'=> (new MigrationRunner($rootPath .'/database/migrations'))->down(),
+    'khoudoss:seed'=> (require $rootPath . '/database/seed.php')(),
     default => print("Commande inconnue. Utilisation : bin/console khoudoss:migrate | khoudoss:rollback | khoudoss:seed" . "\n"),
 };

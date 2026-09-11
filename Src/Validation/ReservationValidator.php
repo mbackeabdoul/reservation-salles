@@ -7,10 +7,8 @@ namespace App\Validation;
 use App\Validation\Rules\RespectRuleAdapter;
 use Respect\Validation\Validator as v;
 
-class ReservationValidator implements ValidatorInterface
-{
-    public function validate(array $data): ValidationResult
-    {
+class ReservationValidator implements ValidatorInterface{
+    public function validate(array $data): ValidationResult{
         $rules = [
             'salle_id' => new RespectRuleAdapter(
                 v::intVal()->positive(),
@@ -28,7 +26,7 @@ class ReservationValidator implements ValidatorInterface
                 v::stringType()->length(5, 255),
                 "Le motif doit contenir entre 5 et 255 caractères."
             ),
-            'date_debut' => new RespectRuleAdapter(
+             'date_debut' => new RespectRuleAdapter(
                 v::date(),
                 "La date de début est invalide."
             ),
@@ -37,17 +35,13 @@ class ReservationValidator implements ValidatorInterface
                 "La date de fin est invalide."
             ),
         ];
-
         $erreurs = [];
-
         foreach ($rules as $field => $rule) {
             if (!$rule->isValid($data[$field] ?? null)) {
                 $erreurs[$field] = $rule->errorMessage();
             }
         }
-
         $valide = count($erreurs) === 0;
-
         return new ValidationResult($valide, $erreurs, $data);
     }
 }

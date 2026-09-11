@@ -7,8 +7,7 @@ namespace App\Validation;
 use App\Validation\Rules\RespectRuleAdapter;
 use Respect\Validation\Validator as v;
 
-class SalleValidator implements ValidatorInterface
-{
+class SalleValidator implements ValidatorInterface{
     private const TYPES_AUTORISES = ['cours', 'informatique', 'laboratoire', 'amphitheatre', 'reunion'];
 
     public function validate(array $data): ValidationResult

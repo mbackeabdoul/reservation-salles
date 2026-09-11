@@ -6,11 +6,10 @@ use Illuminate\Database\Capsule\Manager as Capsule;
 use Illuminate\Database\Schema\Blueprint;
 
 return [
-    'up' => function (): void {
+    'up'=> function (): void {
         if (Capsule::schema()->hasTable('reservations')) {
             return;
         }
-
         Capsule::schema()->create('reservations', function (Blueprint $table) {
         $table->id();
         $table->foreignId('salle_id')->constrained('salles');
@@ -23,7 +22,6 @@ return [
         $table->timestamps();
         });
     },
-
     'down' => function (): void {
         Capsule::schema()->dropIfExists('reservations');
     },
