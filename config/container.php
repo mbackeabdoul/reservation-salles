@@ -14,10 +14,10 @@ use App\Repository\EloquentReservationRepository;
 use App\View\View;
 
 return [
+
     Capsule::class => factory(function (): Capsule {
-        $initDb = require dirname(__DIR__) . '/config/database.php';
-        return $initDb();
-    }),
+    return require dirname(__DIR__) . '/config/database.php';
+}),
     SalleRepositoryInterface::class => autowire(EloquentSalleRepository::class),
     ReservationRepositoryInterface::class => autowire(EloquentReservationRepository::class),
 
