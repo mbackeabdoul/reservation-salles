@@ -9,8 +9,10 @@ use Dotenv\Dotenv;
 $rootPath = dirname(__DIR__);
 require $rootPath . '/vendor/autoload.php';
 
-$dotenv = Dotenv::createImmutable($rootPath);
-$dotenv->load();
+if (file_exists($rootPath . '/.env')) {
+    $dotenv = Dotenv::createImmutable($rootPath);
+    $dotenv->load();
+}
 
 $initDb = require $rootPath.'/config/database.php';
 $initDb();
