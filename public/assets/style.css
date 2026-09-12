@@ -1,0 +1,230 @@
+:root {
+    --color-text: #1f2937;
+    --color-text-muted: #6b7280;
+    --color-bg: #ffffff;
+    --color-bg-subtle: #f9fafb;
+    --color-border: #e5e7eb;
+    --color-accent: #2563eb;
+    --color-danger: #b91c1c;
+    --color-danger-bg: #fef2f2;
+    --color-success: #15803d;
+    --color-success-bg: #f0fdf4;
+    --radius: 6px;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--color-text);
+    background: var(--color-bg);
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* En-tête */
+.site-header {
+    border-bottom: 1px solid var(--color-border);
+    padding: 16px 0;
+}
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.site-header nav a {
+    margin-left: 24px;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.site-header nav a:hover {
+    color: var(--color-text);
+}
+
+/* Pied de page */
+.site-footer {
+    margin-top: 60px;
+    padding: 20px 0;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+}
+
+/* Titres */
+h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 32px 0 20px;
+}
+
+h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 24px 0 12px;
+}
+
+/* Cartes / listes */
+.card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    background: var(--color-bg);
+}
+
+.card-title {
+    font-weight: 600;
+    margin: 0 0 4px;
+}
+
+.card-meta {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+/* Badges de statut */
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.badge-active {
+    background: var(--color-success-bg);
+    color: var(--color-success);
+}
+
+.badge-inactive {
+    background: var(--color-bg-subtle);
+    color: var(--color-text-muted);
+}
+
+.badge-confirmee {
+    background: var(--color-success-bg);
+    color: var(--color-success);
+}
+
+.badge-annulee {
+    background: var(--color-danger-bg);
+    color: var(--color-danger);
+}
+
+/* Boutons */
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--color-accent);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+
+.btn-secondary {
+    background: var(--color-bg);
+    color: var(--color-text);
+    border-color: var(--color-border);
+}
+
+.btn-secondary:hover {
+    background: var(--color-bg-subtle);
+}
+
+/* Formulaires */
+.form-group {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="datetime-local"],
+select,
+textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--color-text);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+}
+
+.field-error {
+    color: var(--color-danger);
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+/* Alertes */
+.alert {
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+.alert-error {
+    background: var(--color-danger-bg);
+    color: var(--color-danger);
+    border: 1px solid #fecaca;
+}
+
+.alert-success {
+    background: var(--color-success-bg);
+    color: var(--color-success);
+    border: 1px solid #bbf7d0;
+}
+
+/* État vide */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--color-text-muted);
+}

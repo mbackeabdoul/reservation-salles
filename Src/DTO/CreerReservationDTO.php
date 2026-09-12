@@ -24,7 +24,7 @@ final class CreerReservationDTO{
             email: $data['email'],
             motif: $data['motif'],
             dateDebut: new DateTimeImmutable($data['date_debut']),
-            dateFin: new DateTimeImmutable($data['date_fin'])
+             dateFin: new DateTimeImmutable($data['date_fin'])
         );
     }
 }

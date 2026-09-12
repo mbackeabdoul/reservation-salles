@@ -25,11 +25,9 @@ final class CreerReservationService{
         if ($salle === null) {
             throw SalleIntrouvableException::pourId($dto->salleId);
         }
-
         if (!$salle->active) {
             throw SalleIndisponibleException::inactive();
         }
-
         if ($dto->dateDebut >= $dto->dateFin){
             throw SalleIndisponibleException::dateInvalide();
         }
