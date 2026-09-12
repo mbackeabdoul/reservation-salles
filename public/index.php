@@ -1,22 +1,19 @@
 <?php
+
 declare(strict_types=1);
 
-require __DIR__ . '/../vendor/autoload.php';
+require dirname(__DIR__) . '/vendor/autoload.php';
 
 use Dotenv\Dotenv;
 
-$dotenv = Dotenv::createImmutable(__DIR__ . '/..');
-$dotenv->load();
+if (file_exists(dirname(__DIR__) . '/.env')) {
+    Dotenv::createImmutable(dirname(__DIR__))->load();
+}
 
-$dispatcher=FastRoute\simpleDispatcher(require __DIR__ .'/../routes/web.php');
+$initDb = require dirname(__DIR__) . '/config/database.php';
+$initDb();
 
-require __DIR__ . '/../config/database.php';
-use App\Controller\SalleController;
-use App\Repository\EloquentSalleRepository;
-use App\Validation\SalleValidator;
-use App\View\View;
-$view = new View(__DIR__ . '/../templates');
-$salleRepo = new EloquentSalleRepository();
-$validator = new SalleValidator();
-$controller = new SalleController($salleRepo, $validator, $view);
-$controller->index();
+$dispatcher = FastRoute\simpleDispatcher(require dirname(__DIR__) . '/routes/web.php');
+
+$router = require dirname(__DIR__) . '/routes/index.php';
+$router($dispatcher, dirname(__DIR__) . '/templates');
