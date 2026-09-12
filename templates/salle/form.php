@@ -1,5 +1,6 @@
 <?php
-$valeur = static function (string $champ, $defaut = '') use ($old, $salle ?? null) {
+$salle = $salle ?? null;
+$valeur = static function (string $champ, $defaut = '') use ($old, $salle) {
     if (isset($old[$champ]) && $old[$champ] !== '') {
         return $old[$champ];
     }
@@ -10,8 +11,8 @@ $valeur = static function (string $champ, $defaut = '') use ($old, $salle ?? nul
 };
 ?>
 <h1><?= isset($salle) ? 'Modifier la salle' : 'Ajouter une salle' ?></h1>
-<form method="POST">
-    <div class="form-group">
+<form method="POST" action="<?= isset($salle) ? '/salles/' . $salle->id . '/edit' : '/salles' ?>">
+        <div class="form-group">
         <label for="nom">Nom</label>
         <input type="text" id="nom" name="nom" value="<?= \App\View\View::e((string) $valeur('nom')) ?>">
         <?php if (isset($errors['nom'])): ?>

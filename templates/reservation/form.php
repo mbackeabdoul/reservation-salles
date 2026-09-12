@@ -4,8 +4,8 @@
     <div class="alert alert-error"><?= \App\View\View::e($errors['general']) ?></div>
 <?php endif; ?>
 
-<form method="POST">
-    <div class="form-group">
+<form method="POST" action="/reservations">
+        <div class="form-group">
         <label for="salle_id">Salle</label>
         <select id="salle_id" name="salle_id">
             <?php foreach ($salles as $salle): ?>
