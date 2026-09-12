@@ -13,11 +13,14 @@ if (file_exists($rootPath . '/.env')) {
     $dotenv = Dotenv::createImmutable($rootPath);
     $dotenv->load();
 }
+
+require $rootPath . '/config/database.php';
+
 $command = $argv[1] ?? null;
 
 match ($command) {
-    'khoudoss:migrate'=> (new MigrationRunner($rootPath .'/database/migrations'))->up(),
-    'khoudoss:rollback'=> (new MigrationRunner($rootPath .'/database/migrations'))->down(),
-    'khoudoss:seed'=> (require $rootPath . '/database/seed.php')(),
+    'khoudoss:migrate'   => (new MigrationRunner($rootPath . '/database/migrations'))->up(),
+    'khoudoss:rollback'  => (new MigrationRunner($rootPath . '/database/migrations'))->down(),
+    'khoudoss:seed'      => (require $rootPath . '/database/seed.php')(),
     default => print("Commande inconnue. Utilisation : bin/console khoudoss:migrate | khoudoss:rollback | khoudoss:seed" . "\n"),
 };
