@@ -31,7 +31,9 @@ final class CreerReservationService{
         if ($dto->dateDebut >= $dto->dateFin){
             throw SalleIndisponibleException::dateInvalide();
         }
-        $dureeEnHeures = ($dto->dateFin->getTimestamp()-$dto->dateDebut->getTimestamp()) ;
+            $dureeEnSecondes = $dto->dateFin->getTimestamp() - $dto->dateDebut->getTimestamp();
+        $dureeEnHeures = $dureeEnSecondes / 3600;
+
         if ($dureeEnHeures > self::DUREE_MAX_HEURES) {
             throw SalleIndisponibleException::dureeExcessive();
         }

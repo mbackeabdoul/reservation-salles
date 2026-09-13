@@ -82,7 +82,7 @@ final class ReservationController extends AbstractController
         $this->rediriger('/reservations/' . $reservation->id);
     }
 
-    public function cancel(array $params): void {
+    public function cancel(array $params): void{
         try {
             $this->annulerService->executer((int) $params['id']);
         } catch (ReservationIntrouvableException) {
