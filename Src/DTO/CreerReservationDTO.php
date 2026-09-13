@@ -18,8 +18,7 @@ final class CreerReservationDTO{
     {
     }
 
-    public static function fromArray(array $data): self
-{
+    public static function fromArray(array $data): self{
     $format = 'Y-m-d\TH:i';
 
     return new self(
